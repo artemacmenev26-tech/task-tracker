@@ -88,6 +88,21 @@ function renderTasks(){
             const secondPriority = secondTask.priority || 'normal';
             return priorityOrder[secondPriority] - priorityOrder[firstPriority];
         });
+    } else if (sortOrder === 'deadline') {
+        filteredTasks.sort((firstTask, secondTask) => {
+            if (!firstTask.deadline && !secondTask.deadline) {
+                return 0;
+            }
+            if (!firstTask.deadline) {
+                return 1;
+            }
+            if (!secondTask.deadline) {
+                return -1;
+            }
+            const firstDeadline = new Date(firstTask.deadline + 'T00:00:00');
+            const secondDeadline = new Date(secondTask.deadline + 'T00:00:00');
+            return firstDeadline - secondDeadline;
+        });
     }
     if (filteredTasks.length === 0) {
         const emptyMessage = document.createElement('li');
